@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agriona Industries · Owner Discovery Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">AGRIONA INDUSTRIES &middot; OWNER DISCOVERY FORM</div>
+      <h1>Website Vision &amp; Digital Strategy Assessment</h1>
+      <p class="hero-lead">
+        20 strategic questions to understand Agriona's business priorities, customer journey,
+        sales expectations and long-term digital vision.
+      </p>
+      <p class="hero-sub">
+        Please select the answer that best represents your current thinking. There are no right or wrong answers.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          Estimated time: 8&ndash;12 minutes
+        </span>
+        <span class="meta-note">
+          Your answers will help define website scope, CMS architecture, customer journeys and future development phases.
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <div class="progress-sticky" id="progressBarWrapper">
+    <div class="progress-inner">
+      <div class="progress-text">
+        <span id="progressCount">0 of 20 questions answered</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <form id="discoveryForm" novalidate>
+      <section class="card respondent-card" aria-labelledby="respondent-heading">
+        <div class="section-tag">RESPONDENT DETAILS</div>
+        <h2 id="respondent-heading" class="section-title">Your Information</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ownerName">Owner / Respondent Name <span class="req">*</span></label>
+            <input type="text" id="ownerName" name="ownerName" placeholder="Enter your full name" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="designation">Designation</label>
+            <input type="text" id="designation" name="designation" placeholder="e.g. Managing Director, Founder" autocomplete="organization-title" />
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="name@agriona.com" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone / WhatsApp</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" />
+          </div>
+        </div>
+      </section>
+
+      <div id="questionsContainer" class="questions-list"></div>
+
+      <section class="card final-card" aria-labelledby="final-heading">
+        <div class="section-tag">FINAL BUSINESS INPUT</div>
+        <h2 id="final-heading" class="question-title">
+          Imagine we launch the new Agriona website one year from today. What is the ONE thing you would want to say:
+          &ldquo;This website has significantly improved our business because of this&rdquo;?
+        </h2>
+        <div class="field">
+          <textarea id="finalInput" name="finalInput" rows="5" placeholder="Please write your own answer..."></textarea>
+        </div>
+      </section>
+
+      <div id="formAlert" class="form-alert" role="alert" hidden></div>
+
+      <div class="submit-row">
+        <button type="submit" id="submitBtn" class="submit-btn">
+          <span class="btn-label">Submit Assessment</span>
+          <span class="btn-spinner" hidden aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+
+    <section id="thankYouView" class="card thank-you-card" hidden aria-live="polite">
+      <div class="success-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <div class="section-tag">ASSESSMENT SUBMITTED</div>
+      <h2 class="thank-you-title">Thanks for sharing your requirements, Agriona!</h2>
+      <p class="thank-you-subtitle">Have a great Day</p>
+      <p class="thank-you-note">
+        Your responses have been recorded and emailed to our team. We will review your vision and prepare the digital strategy roadmap accordingly.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; Agriona Industries &middot; Website Vision &amp; Digital Strategy Assessment</p>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
