@@ -120,18 +120,10 @@
     const phone = document.getElementById('phone').value.trim();
     const finalInput = document.getElementById('finalInput').value.trim();
 
-    if (!ownerName) {
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       const card = document.querySelector('.respondent-card');
       card.classList.add('has-error');
-      showAlert('Please enter Owner / Respondent Name.');
-      document.getElementById('ownerName').focus();
-      return;
-    }
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      const card = document.querySelector('.respondent-card');
-      card.classList.add('has-error');
-      showAlert('Please enter a valid Email address.');
+      showAlert('Please enter a valid Email address or leave it blank.');
       document.getElementById('email').focus();
       return;
     }

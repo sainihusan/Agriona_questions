@@ -66,9 +66,9 @@ function buildEmailContent(payload) {
     '',
     'RESPONDENT DETAILS',
     '------------------',
-    `Owner / Respondent Name: ${ownerName}`,
+    `Owner / Respondent Name: ${ownerName || 'Not provided'}`,
     `Designation: ${designation || 'Not provided'}`,
-    `Email: ${email}`,
+    `Email: ${email || 'Not provided'}`,
     `Phone / WhatsApp: ${phone || 'Not provided'}`,
     '',
     'STRATEGIC ASSESSMENT ANSWERS',
@@ -129,7 +129,7 @@ function buildEmailContent(payload) {
           <table style="width: 100%; border-collapse: collapse; background: #f8faf7; border: 1px solid #e5e9e2; border-radius: 8px; margin-bottom: 24px;">
             <tr>
               <td style="padding: 10px 14px; font-size: 13px; color: #526358; width: 180px; border-bottom: 1px solid #e5e9e2;">Owner / Respondent Name</td>
-              <td style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #16241b; border-bottom: 1px solid #e5e9e2;">${escapeHtml(ownerName)}</td>
+              <td style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #16241b; border-bottom: 1px solid #e5e9e2;">${escapeHtml(ownerName || 'Not provided')}</td>
             </tr>
             <tr>
               <td style="padding: 10px 14px; font-size: 13px; color: #526358; border-bottom: 1px solid #e5e9e2;">Designation</td>
@@ -137,7 +137,7 @@ function buildEmailContent(payload) {
             </tr>
             <tr>
               <td style="padding: 10px 14px; font-size: 13px; color: #526358; border-bottom: 1px solid #e5e9e2;">Email</td>
-              <td style="padding: 10px 14px; font-size: 14px; color: #16241b; border-bottom: 1px solid #e5e9e2;">${escapeHtml(email)}</td>
+              <td style="padding: 10px 14px; font-size: 14px; color: #16241b; border-bottom: 1px solid #e5e9e2;">${escapeHtml(email || 'Not provided')}</td>
             </tr>
             <tr>
               <td style="padding: 10px 14px; font-size: 13px; color: #526358;">Phone / WhatsApp</td>
@@ -190,11 +190,8 @@ app.post('/api/submit', async (req, res) => {
     const trimmedName = String(ownerName).trim();
     const trimmedEmail = String(email).trim();
 
-    if (!trimmedName) {
-      return res.status(400).json({ error: 'Owner / Respondent Name is required.' });
-    }
-    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      return res.status(400).json({ error: 'A valid Email address is required.' });
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      return res.status(400).json({ error: 'Please enter a valid Email address or leave it blank.' });
     }
 
     const missingQuestions = QUESTIONS.filter((q) => {
@@ -227,8 +224,10 @@ app.post('/api/submit', async (req, res) => {
     await transporter.sendMail({
       from: fromAddress,
       to: recipient,
-      replyTo: trimmedEmail,
-      subject: `Agriona Discovery Form Submission — ${trimmedName}`,
+      ...(trimmedEmail ? { replyTo: trimmedEmail } : {}),
+      subject: trimmedName
+        ? `Agriona Discovery Form Submission — ${trimmedName}`
+        : 'Agriona Discovery Form Submission',
       text,
       html
     });
